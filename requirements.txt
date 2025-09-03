@@ -1,0 +1,10 @@
+selenium
+beautifulsoup4
+pandas
+openpyxl
+tqdm
+rich
+typer[all]
+fastapi
+uvicorn
+pydantic
