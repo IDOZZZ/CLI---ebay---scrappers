@@ -2,6 +2,7 @@ import typer
 from selenium import webdriver
 from scraper.scraper import searchProduct,getLink,getDetailProduct
 from selenium.webdriver.common.by import By
+import pprint
 import time
 
 app = typer.Typer()
@@ -15,9 +16,11 @@ def main_callback():
 # CARI PRODUCT
 @app.command("search")
 def search(query: str):
-    driver = webdriver.Chrome()
+    options = webdriver.ChromeOptions()
+    options.add_argument('--ignore-certificate-errors')
+    driver = webdriver.Chrome(options=options)
+    # driver = webdriver.Chrome()
     driver.get("https://www.ebay.com/")
-    
     # START SEARCH
     results = searchProduct(driver, query)
     
@@ -33,12 +36,17 @@ def search(query: str):
         all_products_data = []  
         
         for link in all_links:
+          try:
             driver.get(link)
             time.sleep(5)
             
             product_data = getDetailProduct(driver)
             all_products_data.append(product_data)
-            print(all_products_data)
+            pprint.pprint(all_products_data)
+          except Exception as e:
+            # Jika ada error saat memproses tautan, cetak pesan dan LEWATI iterasi ini
+            typer.echo(f"Gagal memproses tautan: {link}. Error: {e}")
+            continue
         
         driver.quit()
         
