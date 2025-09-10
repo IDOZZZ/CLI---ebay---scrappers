@@ -60,23 +60,18 @@ def getDetailProduct(driver:webdriver):
      try:  
        label = item.find_element(By.CSS_SELECTOR, 'dt span.ux-textspans').text
 # Description        
-    #    description = item.find_element(By.CSS_SELECTOR, 'div.ux-layout-section-evo.ux-layout-section--features dl dd div div span').text
        description_container = item.find_element(By.CSS_SELECTOR, 'dd.ux-labels-values__values')
        try: 
-        # .ux-expandable-textual-display-block-inline__control button
         readmore = description_container.find_element(By.CSS_SELECTOR, '.ux-expandable-textual-display-block-inline__control button')
-        # dd .ux-expandable-textual-display-block-inline__control button span
         readmore.click()
         wait_description = WebDriverWait(description_container, 5)
         description = wait_description.until(
         EC.visibility_of_element_located((By.CSS_SELECTOR, '.ux-expandable-textual-display-block-inline .ux-textspans'))
         ).text
         
-        #ux-expandable-textual-display-block-inline
        except NoSuchElementException:
         description = description_container.find_element(By.CSS_SELECTOR, '.ux-textspans').text
 
-        ## div div.ux-layout-section-evo.ux-layout-section--features div span span .ux-textspans
        product_specifications[label] = description
      except Exception as e:
       print(f"Error finding item specification:{e}")
@@ -86,49 +81,9 @@ def getDetailProduct(driver:webdriver):
     product_details['price'] = price
     product_details['item-number'] = item_number
     product_details['product-specifications'] = product_specifications
-
-
-# span.ux-expandable-textual-display-block-inline__control button span
     
   except Exception as e:
     product_details['name','price'] = "Name not found"
     print(f"Error finding product name: {e}")
   return product_details
 
-# div span.ux-textspans.ux-textspans--BOLD
-
-# div .ux-layout-section-evo .ux-layout-section--features dd span
-
-#   for link in all_links:
-#         # print(f"Mengakses tautan: {link}")
-#         driver.get(link)
-#         time.sleep(2)
-
-    # price:
-    # product_specification:
-    # item_number:
-        
-# Open link in card
-    #  driver.get(link)
-    # print(link)
-    
-# def scrapProduct(driver : webdriver, link: str):
-     
-#     # cards = driver.find_element( By.CSS_SELECTOR, 'li.s-card')
-    
-#     # for card in cards :
-#     #  title = card.driver.find_element(By.CSS_SELECTOR, 'div.su-card-container__header > a > div > span').text
-#     #  price = car
-#     # #  image = card.driver.find_element(By.CSS_SELECTOR, '.su-media.su-media--image img').get_attribute("src")
-#     #  content = card.driver.find_element(By.CSS_SELECTOR, '.su-card-container__content').text
-
-#      print(title,content)
-     
-     
-    
-# div.ux-layout-section-evo.ux-layout-section--features div
-
-
- 
-    
-    #dl dd span.ux-expandable-textual-display-block-inline__control button span

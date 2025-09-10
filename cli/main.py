@@ -53,11 +53,6 @@ def search(query: str):
         typer.echo(f"Berhasil mengambil {len(all_products_data)} produk.")
     else:
         typer.echo(f"Pencarian gagal: {results['message']}")
-    # ENTER DETAIL  
-    # ambil funtion query
-    #  scrap = scrapProduct(driver, query)
-    #  typer.echo(f"Status pencarian: {scrap['status']}")
-    
 
 if __name__ == "__main__":
     app()
